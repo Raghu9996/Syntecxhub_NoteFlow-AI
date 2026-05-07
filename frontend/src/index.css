@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #4b5563;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --sidebar-bg: #f8fafc;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --input-bg: #f1f5f9;
+  --brand-primary: #6366f1;
+  --brand-glow: rgba(99, 102, 241, 0.15);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  --bg-gradient: radial-gradient(at 0% 0%, rgba(108, 71, 255, 0.05) 0, transparent 50%), 
+                 radial-gradient(at 50% 0%, rgba(59, 130, 246, 0.05) 0, transparent 50%);
+  --shadow-glow: 0 0 30px rgba(108, 71, 255, 0.15);
+  --mesh-gradient: radial-gradient(at 0% 0%, rgba(108, 71, 255, 0.03) 0, transparent 50%), 
+                   radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.03) 0, transparent 50%),
+                   radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.03) 0, transparent 50%);
+}
+
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(120%) brightness(120%);
+  z-index: 1;
+}
+
+.dark {
+  --bg-color: #121214;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --glass-bg: rgba(24, 24, 27, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --card-bg: #18181b;
+  --border-color: #27272a;
+  --sidebar-bg: #0f0f12;
+  --nav-bg: rgba(18, 18, 20, 0.8);
+  --input-bg: #1c1c1f;
+  --bg-gradient: radial-gradient(at 0% 0%, rgba(108, 71, 255, 0.12) 0, transparent 50%), 
+                 radial-gradient(at 50% 0%, rgba(59, 130, 246, 0.08) 0, transparent 50%);
+  --shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px rgba(108, 71, 255, 0.25);
+  --mesh-gradient: radial-gradient(at 0% 0%, rgba(108, 71, 255, 0.08) 0, transparent 50%), 
+                   radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.05) 0, transparent 50%),
+                   radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.05) 0, transparent 50%);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sidebar-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a50;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6c47ff;
+  }
+
+  ::selection {
+    background: rgba(108, 71, 255, 0.35);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white font-semibold px-6 py-3 rounded-2xl transition-all duration-300 shadow-brand;
+  }
+  .btn-primary:hover {
+    @apply bg-brand-500 shadow-glow -translate-y-0.5;
+  }
+  .btn-primary:active {
+    @apply scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-[var(--input-bg)] text-[var(--text-primary)] font-medium px-6 py-3 rounded-2xl transition-all duration-300 border border-[var(--border-color)];
+  }
+  .btn-secondary:hover {
+    @apply bg-[var(--card-bg)] border-brand-600/50 shadow-premium;
+  }
+  .btn-secondary:active {
+    @apply scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-[var(--text-secondary)] hover:text-brand-600 hover:bg-brand-600/10 font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .input-field {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    @apply w-full rounded-[1.25rem] px-5 py-4 placeholder-[var(--text-secondary)] transition-all duration-300 shadow-sm;
+  }
+  .input-field:focus {
+    @apply outline-none border-brand-500 ring-2 ring-brand-500/10 bg-[var(--card-bg)];
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-premium);
+    @apply rounded-[2.5rem] p-8 transition-all duration-700;
+  }
+  .card:hover {
+    @apply border-brand-500/30 -translate-y-2 shadow-glow;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-purple-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .note-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-premium);
+    @apply rounded-3xl p-6 cursor-pointer transition-all duration-500;
+  }
+  .note-card:hover {
+    @apply border-brand-600/50 -translate-y-1.5 shadow-2xl;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-[var(--input-bg)];
+    background: linear-gradient(90deg, var(--input-bg) 25%, var(--border-color) 50%, var(--input-bg) 75%);
+    background-size: 200% 100%;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-[var(--text-secondary)] transition-all duration-300 cursor-pointer font-bold text-[10px] uppercase tracking-widest;
+  }
+  .sidebar-link:hover {
+    @apply text-brand-600 bg-brand-600/5 translate-x-1;
+  }
+
+  .sidebar-link.active {
+    @apply bg-brand-600 text-white shadow-brand scale-[1.02];
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider;
+  }
+
+  .badge-purple {
+    @apply badge bg-brand-600/10 text-brand-500 border border-brand-600/20 shadow-glow;
+  }
+ 
+  .badge-green {
+    @apply badge bg-emerald-500/10 text-emerald-500 border border-emerald-500/20;
+  }
+ 
+  .badge-blue {
+    @apply badge bg-blue-500/10 text-blue-500 border border-blue-500/20;
+  }
+ 
+  .badge-amber {
+    @apply badge bg-amber-500/10 text-amber-500 border border-amber-500/20;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(108, 71, 255, 0.4);
+  }
+
+  .premium-border {
+    position: relative;
+  }
+  .premium-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .glass-premium {
+    @apply glass shadow-premium border-white/20 backdrop-blur-3xl;
+    background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.4) 100%);
+  }
+
+  .premium-card {
+    @apply bg-white border border-slate-100 rounded-[2.5rem] p-8 transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-2;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Prose styles for note content */
+.note-content h1 { @apply text-2xl font-bold mb-3 mt-5; color: var(--text-primary); }
+.note-content h2 { @apply text-xl font-semibold mb-2 mt-4; color: var(--text-primary); }
+.note-content h3 { @apply text-lg font-semibold mb-2 mt-3; color: var(--text-primary); }
+.note-content p { @apply leading-relaxed mb-3; color: var(--text-secondary); }
+.note-content ul { @apply list-disc list-inside mb-3 space-y-1; color: var(--text-secondary); }
+.note-content ol { @apply list-decimal list-inside mb-3 space-y-1; color: var(--text-secondary); }
+.note-content code { @apply font-mono px-1.5 py-0.5 rounded text-sm; background: var(--input-bg); color: #6c47ff; }
+.note-content pre { background: var(--input-bg); border: 1px solid var(--border-color); @apply rounded-xl p-4 mb-4 overflow-x-auto; }
+.note-content blockquote { @apply border-l-4 border-brand-600 pl-4 italic mb-4; color: var(--text-secondary); }
+.note-content strong { @apply font-semibold; color: var(--text-primary); }
+.note-content a { @apply text-brand-400 hover:text-brand-300 underline; }
+.note-content hr { border-color: var(--border-color); @apply my-6; }
+
+/* Custom select styling to fix the dark background in light mode issues */
+select {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+option {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
